@@ -4,41 +4,58 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Daily Rig Ops</title>
+    <title>Rig Ops</title>
+
+    <!-- iOS Home Screen icon + full-screen (standalone) app -->
     <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="Rig Ops">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="theme-color" content="#16603b">
     <link rel="manifest" href="manifest.json">
+
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         html, body { height: 100%; width: 100%; background: #16603b; display: flex; align-items: center; justify-content: center; font-family: -apple-system, sans-serif; }
-        .loader { text-align: center; color: white; }
-        .loader img { width: 80px; margin-bottom: 16px; border-radius: 16px; }
-        .loader p { font-size: 14px; opacity: 0.7; letter-spacing: 1px; text-transform: uppercase; }
+        .box { text-align: center; color: white; max-width: 300px; font-size: 15px; line-height: 1.5; }
+        .box img { width: 80px; margin-bottom: 16px; border-radius: 16px; }
+        .btn { display: block; margin: 12px auto 0; padding: 12px 20px; border-radius: 8px; font-weight: 700; text-decoration: none; }
+        .primary { background: white; color: #16603b; }
+        .secondary { border: 1px solid rgba(255,255,255,0.7); color: white; }
+        .hint { margin-top: 14px; font-size: 12px; opacity: 0.75; }
     </style>
+
+    <!--
+        APP_URL: copy from the browser when viewing the deployed app.
+        SIGNIN_URL: the account URL, opens the Snowflake sign-in for this account.
+    -->
     <script>
-        var APP_URL = "https://app.snowflake.com/xsb58459/xsb58459/#/streamlit-apps/CACTUS_DB.RIG_DATA.DAILY_RIG_OPS";
+        var APP_URL = "https://app.snowflake.com/liflkfq/udc/#/streamlit-apps/CACTUS_DB.RIG_DATA.DAILY_RIG_OPS";
+        var SIGNIN_URL = "https://liflkfq-udc.snowflakecomputing.com";
         var standalone = window.navigator.standalone === true ||
             window.matchMedia("(display-mode: standalone)").matches;
-        if (standalone) window.location.replace(APP_URL);
     </script>
 </head>
 <body>
-    <div class="loader">
+    <div class="box">
         <img src="apple-touch-icon.png" alt="Cactus">
-        <p id="msg">Loading&hellip;</p>
-        <div id="install" style="display:none;margin-top:8px;font-size:15px;line-height:1.5;max-width:300px">
+        <!-- In Safari: how to install -->
+        <div id="install" style="display:none">
             To add to your home screen, tap <b>Share</b> then <b>Add to Home Screen</b>.
-            <br><br>
-            <a id="open" style="display:inline-block;padding:10px 20px;background:white;color:#16603b;border-radius:8px;font-weight:700;text-decoration:none">Open Daily Rig Ops</a>
+        </div>
+        <a id="open" class="btn primary">Open Daily Rig Ops</a>
+        <a id="signin" class="btn secondary" style="display:none">Sign in to Snowflake</a>
+        <div id="hint" class="hint" style="display:none">
+            Signed out or seeing "Page not found"? Tap <b>Sign in</b>, then reopen the Rig Ops icon.
         </div>
     </div>
     <script>
         document.getElementById("open").href = APP_URL;
-        if (!standalone) {
-            document.getElementById("msg").style.display = "none";
+        document.getElementById("signin").href = SIGNIN_URL;
+        if (standalone) {
+            document.getElementById("signin").style.display = "block";
+            document.getElementById("hint").style.display = "block";
+        } else {
             document.getElementById("install").style.display = "block";
         }
     </script>
