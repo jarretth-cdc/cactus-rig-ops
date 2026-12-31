@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Cactus Repair Report</title>
+
+    <!-- iOS Home Screen icon + PWA -->
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Cactus">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="theme-color" content="#18603a">
+
+    <!-- Android PWA manifest -->
+    <link rel="manifest" href="manifest.json">
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html, body { height: 100%; width: 100%; background: #18603a; display: flex; align-items: center; justify-content: center; font-family: -apple-system, sans-serif; }
+        .loader { text-align: center; color: white; }
+        .loader img { width: 80px; margin-bottom: 16px; }
+        .loader p { font-size: 14px; opacity: 0.7; letter-spacing: 1px; text-transform: uppercase; }
+    </style>
+
+    <!--
+        UPDATE THIS URL to match your Snowflake Streamlit app URL.
+        Copy the full URL from your browser when viewing the deployed app.
+    -->
+    <script>
+        var APP_URL = "https://app.snowflake.com/xsb58459/xsb58459/#/streamlit-apps/CACTUS_DB.RIG_DATA.REPAIR_REPORT_MOBILE";
+        window.location.replace(APP_URL);
+    </script>
+</head>
+<body>
+    <div class="loader">
+        <img src="apple-touch-icon.png" alt="Cactus">
+        <p>Loading&hellip;</p>
+    </div>
+</body>
+</html>
